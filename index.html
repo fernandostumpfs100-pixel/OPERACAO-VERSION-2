@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operação Preços Baixos | Descontos Agressivos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --neon-green: #22FF2F;
+        --dark-bg: #050505;
+      }
+      body {
+        background-color: var(--dark-bg);
+        color: white;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      
+      /* Noise Texture Overlay */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        opacity: 0.05;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* Global Grid System */
+      .grid-bg {
+        background-image: 
+          linear-gradient(rgba(34, 255, 47, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(34, 255, 47, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+
+      @keyframes scan {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+      .scanline {
+        width: 100%;
+        height: 2px;
+        background: rgba(34, 255, 47, 0.2);
+        box-shadow: 0 0 15px rgba(34, 255, 47, 0.5);
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 150;
+        animation: scan 8s linear infinite;
+      }
+
+      .tape-pattern {
+        background: repeating-linear-gradient(
+          -45deg,
+          #22FF2F,
+          #22FF2F 30px,
+          #000 30px,
+          #000 60px
+        );
+      }
+
+      .clip-tactical {
+        clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #22FF2F;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "framer-motion": "https://esm.sh/framer-motion@^12.29.2",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="scanline"></div>
+    <div class="fixed inset-0 grid-bg pointer-events-none z-[-1]"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
